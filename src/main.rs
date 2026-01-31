@@ -8,9 +8,8 @@ fn main() {
     let mut game = hanoi::Hanoi::new();
 
     // Initialize the game with all disks on tower 0
-    for disk in (1..=NUM_DISKS).rev() {
-        game.push_disk(0, disk);
-    }
+    default_init(&mut game, NUM_DISKS);
+    // random_init(&mut game, NUM_DISKS);
 
     println!("Initial Towers: {:?}", game.get_towers());
 
@@ -107,5 +106,24 @@ fn get_auxiliary_tower(from: usize, to: usize) -> usize {
         (0, 2) | (2, 0) => 1,
         (1, 2) | (2, 1) => 0,
         _ => panic!("Invalid tower indices"),
+    }
+}
+
+#[allow(unused)]
+fn default_init(game: &mut hanoi::Hanoi, num_disks: usize) {
+    for disk in (1..=num_disks).rev() {
+        game.push_disk(0, disk);
+    }
+}
+
+#[allow(unused)]
+fn random_init(game: &mut hanoi::Hanoi, num_disks: usize) {
+    use rand::seq::IteratorRandom;
+
+    let mut rng = rand::rng();
+
+    for disk in (1..=num_disks).rev() {
+        let tower = (0..3).choose(&mut rng).unwrap();
+        game.push_disk(tower, disk);
     }
 }

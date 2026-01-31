@@ -1,4 +1,8 @@
-Simple solution to the Tower of Hanoi problem in Rust. Adapt the `NUM_DISKS` constant in [src/main.rs](src/main.rs) to change the number of disks. You can also define a non-standard starting configuration by changing the calls to `game.push_disk` in [src/main.rs](src/main.rs).
+Simple solution to the Tower of Hanoi problem in Rust.
+
+Adapt the `NUM_DISKS` constant in [src/main.rs](src/main.rs) to change the number of disks.
+You can also define a non-standard starting configuration by changing the calls to `game.push_disk` in [src/main.rs](src/main.rs),
+e.g. by replacing the call to `default_init` by one to `random_init`.
 
 Run the program with `cargo run` to see the steps required to solve the puzzle printed to the console.
 
